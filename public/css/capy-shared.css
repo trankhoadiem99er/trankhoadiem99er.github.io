@@ -1,0 +1,63 @@
+/* =========================================================================
+   Capybara theme — token + thành phần dùng chung (storefront, admin, login,
+   install, bảo trì). Nút luôn vuông góc, không bo tròn.
+   ========================================================================= */
+:root {
+    --capy-ink: #2B1B0E;
+    --capy-paper: #F7EFDD;
+    --capy-sand: #EBDDBF;
+    --capy-fur: #B0794B;
+    --capy-fur-d: #8E5D36;
+    --capy-fur-l: #CFA06B;
+    --capy-yuzu: #F4A52A;
+    --capy-yuzu-l: #FFC95E;
+    --capy-yuzu-t: #FCE9C2;
+    --capy-reed: #6F8F4E;
+    --capy-reed-d: #2F4A2B;
+    --capy-reed-t: #E2EDCF;
+    --capy-water: #5BA7A0;
+    --capy-water-d: #3E8580;
+    --capy-water-t: #D5EEEA;
+}
+
+/* ---- Hoạt ảnh nhẹ cho capybara ---- */
+.capy-art { display: block; overflow: hidden; }
+/* Ảnh capybara dạng <img> có width/height gốc: luôn giữ đúng tỉ lệ, không bị kéo giãn khi CSS chỉ đặt chiều rộng */
+img.capy-art { height: auto; max-width: 100%; user-select: none; -webkit-user-drag: none; }
+.capy-art .capy-eye { transform-box: fill-box; transform-origin: center; animation: capy-blink 5.5s infinite; }
+.capy-art .capy-ear { transform-box: fill-box; transform-origin: 50% 90%; animation: capy-ear 7s infinite; }
+.capy-art .capy-yuzu { animation: capy-bob 4s ease-in-out infinite; }
+.capy-art .capy-ripple { animation: capy-drift 6s ease-in-out infinite alternate; }
+@keyframes capy-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes capy-ear { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-14deg); } 94% { transform: rotate(6deg); } }
+@keyframes capy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes capy-drift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) {
+    .capy-art * { animation: none !important; }
+}
+
+/* ---- Nút bật/tắt âm thanh (vuông góc) ---- */
+.capy-sound-toggle {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 300;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 3px solid var(--capy-ink);
+    border-radius: 0;
+    background: var(--capy-yuzu);
+    color: var(--capy-ink);
+    box-shadow: 4px 4px 0 var(--capy-ink);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+.capy-sound-toggle svg { width: 22px; height: 22px; display: block; }
+.capy-sound-toggle:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--capy-ink); background: var(--capy-yuzu-l); }
+.capy-sound-toggle:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--capy-ink); }
+.capy-sound-toggle[aria-pressed="false"] { background: var(--capy-sand); color: #7A6347; }
+.capy-sound-toggle:focus-visible { outline: 3px solid var(--capy-reed); outline-offset: 3px; }
+.capy-sound-toggle--right { left: auto; right: 16px; }

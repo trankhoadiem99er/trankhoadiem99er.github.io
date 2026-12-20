@@ -1,0 +1,324 @@
+/* =========================================================================
+   Kết bạn Locket (v2) — cùng phong cách capybara: vuông góc, viền nâu, bóng cứng.
+   Cần nạp sau storefront.css.
+   ========================================================================= */
+.ldf { padding: 34px 0 70px; }
+.ldf h1, .ldf h2, .ldf h3, .ldf p { margin: 0; }
+
+/* ---- Hero ---- */
+.ldf-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 18px;
+    padding: clamp(22px, 4vw, 42px) clamp(20px, 4vw, 42px) 0;
+    margin-bottom: 26px;
+    background:
+        radial-gradient(circle at 92% 14%, var(--capy-yuzu-l) 0 30px, transparent 31px),
+        linear-gradient(180deg, var(--capy-water-t) 0%, #E9F5EF 100%);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+}
+.ldf-hero-copy { padding-bottom: clamp(22px, 4vw, 40px); }
+.ldf-hero h1 { font-size: clamp(36px, 5.6vw, 60px); letter-spacing: -0.035em; margin: 6px 0 12px; }
+.ldf-lead { color: var(--ink2); font-size: clamp(15.5px, 1.6vw, 17.5px); max-width: 44ch; }
+.ldf-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ldf-count { margin-top: 16px !important; font-size: 14px; font-weight: 800; color: var(--ink2); }
+.ldf-count b { font-family: var(--font-display); font-size: 18px; color: var(--ink); }
+.ldf-hero-art { position: relative; height: 100%; min-height: 200px; }
+.ldf-capy-a, .ldf-capy-b { position: absolute; bottom: -6px; height: auto; filter: drop-shadow(4px 4px 0 rgba(43, 27, 14, 0.18)); }
+.ldf-capy-a { width: min(210px, 62%); right: 34%; }
+.ldf-capy-b { width: min(170px, 48%); right: 0; bottom: -10px; }
+.ldf-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: var(--capy-reed);
+    border-top: var(--bw) solid var(--ink);
+}
+
+.ldf p.ldf-flash { margin: 0 0 20px; }
+
+/* ---- Bố cục: form treo link + danh sách ---- */
+.ldf-layout { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.ldf-publish {
+    position: sticky;
+    top: 92px;
+    scroll-margin-top: 110px;
+    background: #FFFCF3;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 7px 7px 0 var(--capy-yuzu), 7px 7px 0 3px var(--ink);
+    padding: 22px 20px 22px;
+}
+.ldf-publish-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ldf-publish-capy { width: 70px; height: auto; flex: none; background: var(--capy-yuzu-t); border: 2.5px solid var(--ink); }
+.ldf-publish h2 { font-size: 22px; }
+.ldf-publish-head p { font-size: 13.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+.ldf-form { display: grid; gap: 12px; }
+.ldf-field { display: grid; gap: 6px; min-width: 0; }
+.ldf-field > span { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.ldf-field input, .ldf-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 2.5px solid var(--ink);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--capy-sand);
+}
+.ldf-field input:focus, .ldf-field select:focus { outline: none; box-shadow: 4px 4px 0 var(--capy-yuzu); }
+.ldf-hint { font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.5; }
+
+.ldf-preview {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 12px;
+    padding: 12px;
+    background: var(--capy-reed-t);
+    border: 2.5px solid var(--capy-reed-d);
+    overflow-wrap: anywhere;
+}
+.ldf-preview[hidden] { display: none; }
+.ldf-preview-ava { position: relative; width: 46px; height: 46px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 2.5px solid var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.ldf-preview-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ldf-preview-txt b { display: block; font-size: 15.5px; line-height: 1.25; }
+.ldf-preview-txt small { color: var(--capy-reed-d); font-weight: 800; font-size: 13px; }
+.ldf-preview-ok { grid-column: 1 / -1; justify-self: start; font-size: 11.5px; font-weight: 900; background: var(--capy-reed-d); color: #fff; padding: 2px 8px; }
+.ldf-preview.is-loading { background: var(--capy-yuzu-t); border-color: var(--amber-d); }
+.ldf-preview.is-loading .ldf-preview-ok { display: none; }
+.ldf-preview.is-loading .ldf-preview-ava { animation: ldf-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes ldf-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+.ldf-preview-err { margin: 0 !important; }
+.ldf-preview-err[hidden] { display: none; }
+
+.ldf-more { border: 2px dashed var(--line); padding: 10px 12px; background: #fff; }
+.ldf-more summary { cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--ink2); }
+.ldf-more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.ldf-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; font-weight: 700; color: var(--ink2); cursor: pointer; }
+.ldf-consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--capy-reed-d); }
+
+/* ---- Bộ lọc ---- */
+.ldf-main { min-width: 0; scroll-margin-top: 110px; }
+.ldf-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    align-items: end;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: var(--capy-sand);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+.ldf-filters .btn { min-height: 48px; }
+
+/* ---- Thẻ người dùng ---- */
+.ldf-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 18px; }
+.ldf-card {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    align-content: space-between;
+    padding: 16px;
+    background: #fff;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.ldf-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.ldf-card:nth-child(4n + 2) { box-shadow: 5px 5px 0 var(--capy-water), 5px 5px 0 2.5px var(--ink); }
+.ldf-card:nth-child(4n + 3) { box-shadow: 5px 5px 0 var(--capy-yuzu), 5px 5px 0 2.5px var(--ink); }
+.ldf-card.is-mine { background: var(--capy-yuzu-t); box-shadow: 6px 6px 0 var(--capy-reed), 6px 6px 0 3px var(--ink); }
+.ldf-new { position: absolute; top: -13px; right: 12px; background: var(--capy-reed-d); color: #fff; font-size: 11.5px; font-weight: 900; padding: 3px 9px; border: 2px solid var(--ink); }
+.ldf-person { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; overflow-wrap: anywhere; }
+.ldf-avatar {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2.5px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.ldf-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ldf-tone-a { background: var(--capy-yuzu-t); }
+.ldf-tone-b { background: var(--capy-water-t); }
+.ldf-tone-c { background: var(--capy-reed-t); }
+.ldf-tone-d { background: #FBDCD3; }
+.ldf-who h3 { font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; }
+.ldf-user { font-size: 13.5px; font-weight: 800; color: var(--amber-d); margin-top: 2px !important; }
+.ldf-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 2px !important; }
+.ldf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ldf-actions .btn { padding: 10px 8px; font-size: 14px; }
+
+.ldf-empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 26px 18px; background: #fff; border: var(--bw) dashed var(--ink); }
+.ldf-empty-capy { width: 130px; height: auto; }
+.ldf-empty p { font-weight: 800; color: var(--ink2); max-width: 36ch; }
+.ldf-pages { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; font-weight: 800; }
+.ldf-copy-note { margin: 14px 0 0 !important; font-weight: 800; text-align: center; }
+.ldf-copy-field { grid-column: 1 / -1; width: 100%; min-height: 40px; border: 2px solid var(--ink); padding: 6px 8px; font: inherit; }
+
+@media (max-width: 900px) {
+    .ldf-layout { grid-template-columns: minmax(0, 1fr); }
+    .ldf-publish { position: static; }
+    .ldf-filters { grid-template-columns: 1fr 1fr; }
+    .ldf-search { grid-column: 1 / -1; }
+    .ldf-filters .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+    .ldf { padding-top: 20px; }
+    .ldf-hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; background: radial-gradient(circle at 92% 72%, var(--capy-yuzu-l) 0 22px, transparent 23px), linear-gradient(180deg, var(--capy-water-t) 0%, #E9F5EF 100%); }
+    .ldf-hero-copy { padding-bottom: 0; }
+    .ldf-hero-art { min-height: 150px; }
+    .ldf-capy-a { width: 150px; right: auto; left: 4%; }
+    .ldf-capy-b { width: 120px; right: 6%; }
+    .ldf-hero-actions .btn { flex: 1 1 100%; }
+    .ldf-more-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- v3: danh sách full chiều ngang + bảng "Treo link" bật lên khi bấm nút ---------- */
+.ldf-layout { grid-template-columns: minmax(0, 1fr); }
+.ldf-modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; }
+.ldf-modal.is-open, .ldf-modal:target { display: flex; }
+.ldf-modal-bg { position: absolute; inset: 0; background: rgba(43, 29, 20, .55); backdrop-filter: blur(2px); }
+.ldf-modal-box {
+    position: relative; width: min(480px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+    background: var(--cream, #FFF8EA); border: var(--bw) solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    padding: 20px; animation: ldfPop .22s ease-out;
+}
+@keyframes ldfPop { from { transform: translateY(14px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+.ldf-modal .ldf-publish-head { position: relative; padding-right: 40px; }
+.ldf-modal-x {
+    position: absolute; top: 0; right: 0; width: 38px; height: 38px; display: grid; place-items: center;
+    border: 2.5px solid var(--ink); background: #fff; font-weight: 900; color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
+}
+.ldf-modal-x:hover { background: var(--capy-yuzu-l, #FFE7A3); }
+.ldf-modal-err { margin: 0 0 12px !important; }
+body.ldf-lock { overflow: hidden; }
+.ldf-form { display: grid; gap: 10px; }
+.ldf-step { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 900; font-size: 14.5px; color: var(--ink); }
+.ldf-step b { width: 24px; height: 24px; display: grid; place-items: center; background: var(--ink); color: var(--capy-yuzu, #FFD35A); font-size: 13px; }
+.ldf-step em { color: #C2410C; font-style: normal; }
+.ldf-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ldf-seg label { position: relative; cursor: pointer; }
+.ldf-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.ldf-seg span {
+    display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px;
+    border: 2.5px solid var(--ink); background: #fff; font-weight: 800; font-size: 14.5px; box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s, background .12s;
+}
+.ldf-seg input:checked + span { background: var(--capy-yuzu, #FFD35A); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.ldf-seg input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
+.ldf-seg.is-bad span, .ldf-field.is-bad select { border-color: #C2410C; }
+.ldf-form-err { margin: 0 !important; }
+@media (max-width: 620px) {
+    .ldf-modal { align-items: flex-end; padding: 0; }
+    .ldf-modal-box { width: 100%; max-height: 92dvh; box-shadow: none; border-width: var(--bw) 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+    .ldf-seg span { font-size: 13.5px; }
+}
+
+
+/* ---- Ghim link Admin (đầu trang 1) ---- */
+.ldf-pin {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 24px;
+    margin: 6px 0 26px;
+    padding: 24px 22px 20px;
+    background: linear-gradient(135deg, #FFE9A8 0%, #FFD36A 52%, #F9B233 100%);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: visible;
+}
+.ldf-pin::before, .ldf-pin::after { content: "✦"; position: absolute; color: #fff; font-size: 22px; text-shadow: 1px 1px 0 var(--ink); pointer-events: none; }
+.ldf-pin::before { right: 18px; top: 8px; }
+.ldf-pin::after { left: 44%; bottom: 8px; font-size: 16px; }
+.ldf-pin-ribbon {
+    position: absolute;
+    top: -15px;
+    left: 16px;
+    padding: 4px 14px;
+    background: var(--ink);
+    color: #FFD36A;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 #fff;
+}
+.ldf-pin-person { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px; align-items: center; overflow-wrap: anywhere; }
+.ldf-pin-avatar {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #fff;
+    border: 4px solid var(--ink);
+    box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ink);
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+}
+.ldf-pin-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ldf-pin-who h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; }
+.ldf-pin-user { font-size: 15px; font-weight: 900; color: #7A4A00; margin-top: 2px !important; }
+.ldf-pin-note { font-size: 13.5px; font-weight: 800; color: var(--ink2); margin-top: 4px !important; }
+.ldf-pin-actions { display: grid; gap: 10px; min-width: 210px; }
+.ldf-pin-actions .btn { padding: 12px 16px; font-size: 15px; }
+@media (max-width: 640px) {
+    .ldf-pin { grid-template-columns: 1fr; padding: 26px 16px 18px; box-shadow: 6px 6px 0 var(--ink); }
+    .ldf-pin-person { grid-template-columns: 64px minmax(0, 1fr); }
+    .ldf-pin-avatar { width: 64px; height: 64px; font-size: 26px; }
+    .ldf-pin-who h3 { font-size: 20px; }
+    .ldf-pin-actions { grid-template-columns: 1fr 1fr; min-width: 0; }
+    .ldf-pin::after { display: none; }
+}
+
+/* ---- Phân trang có số ---- */
+.ldf-pager { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.ldf-pg {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    display: inline-grid;
+    place-items: center;
+    background: #fff;
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.08s, box-shadow 0.08s, background 0.1s;
+}
+a.ldf-pg:hover { background: #FFE8B0; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+a.ldf-pg:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.ldf-pg.is-cur { background: var(--ink); color: #fff; box-shadow: none; }
+.ldf-pg-nav { padding: 0 14px; }
+.ldf-pg-gap { padding: 0 2px; font-weight: 900; color: var(--muted); }
+.ldf-pager-note { margin: 10px 0 0 !important; text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); }
+@media (max-width: 480px) { .ldf-pg { min-width: 38px; height: 38px; padding: 0 9px; } .ldf-pg-nav { padding: 0 11px; } }
+
+/* 6 / 9 / 12... bạn mỗi trang: xếp đều 3 cột trên màn hình rộng (6 bạn = 3 × 2) */
+@media (min-width: 900px) { .ldf-cards.ldf-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -1,0 +1,315 @@
+/* =========================================================================
+   LocketGold v2 — tinh chỉnh giao diện + các khối mới (Tùy biến, Photobooth,
+   Caption, hộp quà tặng trong bảng giá, capybara mới).
+   Giữ đúng phong cách capybara: vuông góc, viền nâu đậm, bóng đổ cứng.
+   Nạp SAU storefront.css. Gỡ file này = giao diện quay về như trước.
+   ========================================================================= */
+
+/* ---------------------------------------------------------- Capybara mới */
+.capy-art { overflow: visible; }
+.capy-art .capy-eye { transform-box: fill-box; transform-origin: center; }
+.scene-capy { left: -2%; right: auto; width: 104%; bottom: -4px; }
+.foot-capy { width: 96px; top: -100px; }
+.cta-capy { width: 118px; left: 14px; bottom: -4px; }
+
+/* Capybara ôm tim ló ra cạnh tiêu đề bảng giá */
+.sec-head-capy { position: relative; }
+.pricing-capy { position: absolute; left: -150px; top: -18px; width: 116px; height: auto; transform: rotate(-6deg); pointer-events: none; }
+@media (max-width: 960px) {
+    .pricing-capy { position: static; display: block; width: 92px; margin: -18px auto 6px; transform: none; }
+}
+
+/* ------------------------------------------------------- Thanh điều hướng */
+.nav-btn { white-space: nowrap; }
+.nav-pill.pill-tz { background: var(--capy-water-t); }
+.nav-pill.pill-tz.active { background: var(--capy-water-d); color: #fff; }
+
+/* ------------------------------------------------------------- Bảng giá */
+.plan ul { flex: 0 1 auto; }
+.plan > ul:last-of-type { margin-bottom: 18px; }
+.plan .btn-block { margin-top: auto; }
+.plan li { line-height: 1.4; }
+.plan-gifts {
+    position: relative;
+    margin: 0 0 22px;
+    padding: 12px 12px 12px;
+    background: var(--capy-yuzu-t);
+    border: 2.5px dashed var(--ink);
+}
+.plan-gifts-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -26px 0 10px;
+}
+.pg-title {
+    padding: 2px 9px;
+    background: var(--capy-yuzu);
+    border: 2px solid var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+.pg-count {
+    padding: 2px 8px;
+    background: var(--ink);
+    color: var(--capy-yuzu-l);
+    border: 2px solid var(--ink);
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+.plan ul.gift-list { margin: 0 !important; gap: 7px; flex: 0 0 auto; }
+.plan .gift-list li {
+    align-items: center;
+    gap: 9px;
+    padding: 5px 6px 5px 5px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    line-height: 1.25;
+}
+.plan .gift-list li::before { content: none; display: none; }
+.gift-ico { flex: 0 0 26px; width: 26px; height: 26px; display: block; filter: drop-shadow(0 1.5px 0 rgba(43, 27, 14, .25)); }
+.gift-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.gift-free {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border: 1.5px solid var(--ink);
+    background: #22B573;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+.plan.hot .plan-gifts { background: rgba(255, 247, 230, 0.1); border-color: var(--capy-yuzu); }
+.plan.hot .gift-list li { background: rgba(255, 247, 230, 0.08); border-color: rgba(255, 215, 120, .55); }
+.plan.hot .gift-name { color: #FFF7E6; }
+
+/* --------------------------------------- Trang chủ: khối Tùy biến Locket */
+.tz-home { padding-top: 10px; }
+.tz-home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.tz-home-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px 20px 22px;
+    background: #fff;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 6px 6px 0 var(--capy-yuzu), 6px 6px 0 3px var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tz-home-card:nth-child(2) { box-shadow: 6px 6px 0 var(--capy-water), 6px 6px 0 3px var(--ink); }
+.tz-home-card:nth-child(3) { box-shadow: 6px 6px 0 var(--capy-reed), 6px 6px 0 3px var(--ink); }
+.tz-home-card:hover { transform: translate(-3px, -3px); }
+.tz-home-card:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.tz-home-capy { width: 112px; height: auto; margin: -6px 0 2px; background: var(--capy-yuzu-t); border: 2.5px solid var(--ink); }
+.tz-home-card:nth-child(2) .tz-home-capy { background: var(--capy-water-t); }
+.tz-home-card:nth-child(3) .tz-home-capy { background: var(--capy-reed-t); }
+.tz-home-card h3 { font-size: 21px; }
+.tz-home-card p { margin: 0; font-size: 14.5px; color: var(--ink2); }
+.tz-home-go { margin-top: 6px; font-family: var(--font-display); font-weight: 800; color: var(--amber-d); }
+
+/* --------------------------------------------------- Trang Tùy biến: tab */
+.tz-hero { padding: 40px 0 8px; }
+.tz-head { margin-bottom: 26px; }
+.tz-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tz-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px 10px 10px;
+    background: #fff;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+.tz-tab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--capy-yuzu-t); }
+.tz-tab.active { background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--capy-yuzu), 4px 4px 0 3px var(--ink); }
+.tz-tab-capy { width: 58px; height: auto; flex: none; background: var(--capy-yuzu-t); border: 2.5px solid var(--ink); }
+.tz-tab.active .tz-tab-capy { border-color: var(--capy-yuzu); }
+.tz-tab-txt b { display: block; font-family: var(--font-display); font-size: 18px; line-height: 1.15; }
+.tz-tab-txt small { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.tz-tab.active .tz-tab-txt small { color: rgba(247, 239, 221, 0.75); }
+
+.tz-panel-wrap { padding: 34px 0 30px; }
+.tz-panel-wrap[hidden] { display: none; }
+.tz-panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.tz-panel-head h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.tz-panel-head p { margin: 6px 0 0; color: var(--ink2); max-width: 60ch; }
+.tz-count { font-size: 13px; font-weight: 900; padding: 4px 10px; background: var(--capy-yuzu); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+.tz-empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 30px 20px; background: #fff; border: var(--bw) dashed var(--ink); }
+.tz-empty-capy { width: 140px; height: auto; }
+.tz-empty p { margin: 0; font-weight: 800; color: var(--ink2); max-width: 44ch; }
+
+/* ---- Khung Widget ---- */
+.tz-frames-layout { display: grid; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: 26px; align-items: start; }
+.tz-apply {
+    position: sticky;
+    top: 92px;
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    background: #FFFCF3;
+    border: var(--bw) solid var(--ink);
+    box-shadow: 7px 7px 0 var(--capy-yuzu), 7px 7px 0 3px var(--ink);
+    scroll-margin-top: 100px;
+}
+.tz-apply-preview { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
+.tz-apply-thumb { width: 84px; height: 84px; display: grid; place-items: center; overflow: hidden; background: var(--capy-yuzu-t); border: 2.5px solid var(--ink); }
+.tz-apply-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.tz-apply-capy { width: 100%; height: auto; }
+.tz-apply-preview small { display: block; font-size: 12px; font-weight: 800; color: var(--muted); }
+.tz-apply-preview b { display: block; font-family: var(--font-display); font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+.tz-field { display: grid; gap: 6px; min-width: 0; }
+.tz-field > span { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; gap: 6px; }
+.tz-field output { color: var(--amber-d); }
+.tz-field select, .tz-field .ud-input { width: 100%; min-height: 46px; }
+.tz-field select { padding: 8px 10px; border: 2.5px solid var(--ink); border-radius: 0; background: #fff; font: inherit; font-weight: 700; color: var(--ink); }
+.tz-field input[type=range] { width: 100%; accent-color: var(--amber-d); min-height: 30px; }
+.tz-apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tz-link-btn { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 13px; font-weight: 800; color: var(--amber-dd); text-decoration: underline; cursor: pointer; text-align: left; }
+.tz-link-btn:disabled { opacity: 0.5; }
+#cfMessage .ud-alert { margin-top: 0; }
+
+.tz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tz-chip { padding: 7px 13px; border: 2.5px solid var(--ink); border-radius: 0; background: #fff; font: inherit; font-size: 13.5px; font-weight: 800; color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.tz-chip:hover { background: var(--capy-yuzu-t); }
+.tz-chip.active { background: var(--ink); color: var(--cream); }
+
+button.frame-card { font: inherit; color: inherit; text-align: center; cursor: pointer; width: 100%; position: relative; }
+.frame-card[hidden] { display: none; }
+.frame-badge { position: absolute; top: -11px; left: 10px; z-index: 1; font-size: 11px; font-weight: 900; padding: 1px 7px; background: var(--capy-water-t); border: 2px solid var(--ink); }
+.frame-badge-def { left: auto; right: 10px; background: var(--capy-reed-d); color: #fff; }
+
+/* ---- Photobooth ---- */
+.pb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.pb-card { margin: 0; background: #fff; border: var(--bw) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 10px; text-align: center; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+.pb-card:nth-child(3n + 2) { transform: rotate(1.2deg); }
+.pb-card:nth-child(3n) { transform: rotate(-1.2deg); }
+.pb-card:hover { transform: translate(-2px, -2px) rotate(0); box-shadow: 7px 7px 0 var(--ink); }
+.pb-thumb { aspect-ratio: 3 / 4; display: grid; place-items: center; overflow: hidden; background: var(--capy-paper); border: 2px solid var(--ink); }
+.pb-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.pb-strip { display: grid; gap: 6px; width: 52%; padding: 6px; background: #fff; border: 2px solid var(--ink); }
+.pb-strip i { aspect-ratio: 4 / 3; background: var(--capy-yuzu-t); border: 2px solid var(--ink); }
+.pb-strip i:nth-child(2) { background: var(--capy-water-t); }
+.pb-strip i:nth-child(3) { background: #FBDCD3; }
+.pb-card figcaption { margin-top: 8px; }
+.pb-card figcaption b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.pb-card figcaption small { color: var(--muted); font-weight: 800; font-size: 12px; }
+
+/* ---- Caption ---- */
+.cap-section { margin-bottom: 26px; }
+.cap-section h3 { font-size: 19px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.cap-section h3 small { font-family: var(--font); font-size: 12px; font-weight: 900; padding: 1px 8px; background: var(--capy-sand); border: 2px solid var(--ink); }
+.cap-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.cap-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 15px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    color: var(--fg);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: 800;
+    font-size: 14.5px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.cap-chip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cap-chip > i, .cap-chip > span { position: relative; font-style: normal; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.cap-chip.has-bg { min-width: 92px; min-height: 56px; }
+.cap-gif { font-size: 11px; font-weight: 900; background: rgba(0, 0, 0, 0.45); color: #fff; padding: 1px 6px; text-shadow: none !important; }
+.cap-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; }
+.cap-preset { margin: 0; background: linear-gradient(135deg, var(--c1), var(--c2)); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); overflow: hidden; }
+.cap-preset img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.cap-preset figcaption { padding: 6px 8px; background: #fff; border-top: 2px solid var(--ink); font-size: 12.5px; font-weight: 800; }
+
+/* ---- CTA cuối trang Tùy biến ---- */
+.tz-cta-wrap { padding: 20px 0 60px; }
+.tz-cta {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 24px;
+    background: var(--capy-yuzu-t);
+    border: var(--bw) solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+}
+.tz-cta-capy { width: 110px; height: auto; }
+.tz-cta h2 { font-size: 24px; }
+.tz-cta p { margin: 6px 0 0; color: var(--ink2); }
+
+@media (max-width: 900px) {
+    .tz-frames-layout { grid-template-columns: minmax(0, 1fr); }
+    .tz-apply { position: static; }
+    .tz-cta { grid-template-columns: 80px minmax(0, 1fr); }
+    .tz-cta-capy { width: 80px; }
+    .tz-cta .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+    .tz-hero { padding-top: 26px; }
+    .tz-tabs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .tz-tab-capy { width: 50px; }
+    .tz-apply-row { grid-template-columns: 1fr; }
+    .pb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tz-home-capy { width: 96px; }
+}
+
+/* Trang 404 */
+.nf-capy { width: 150px; height: auto; margin: 0 auto 10px; }
+
+/* Thẻ Tùy biến trên điện thoại: capybara bên trái cho gọn */
+@media (max-width: 620px) {
+    .tz-home-grid { gap: 18px; }
+    .tz-home-card { grid-template-columns: 86px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 14px; }
+    .tz-home-capy { grid-row: 1 / span 3; width: 86px; margin: 0; align-self: start; }
+    .tz-home-card h3 { font-size: 19px; }
+    .tz-home-card p { font-size: 14px; }
+    .tz-home-go { grid-column: 2; margin-top: 2px; }
+}
+
+/* =========================================================================
+   v3 — Capybara ảnh (public/assets/capy/*.webp) thay cho SVG
+   ========================================================================= */
+img.capy-art { display: block; height: auto; max-width: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@keyframes capy-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.cta-capy, .tz-hero-capy, .ldf-capy-a, .ldf-capy-b, .tz-empty-capy, .nf-capy, .tz-cta-capy, .tz-locked-capy { animation: capy-float 4.6s ease-in-out infinite; }
+.ldf-capy-b { animation-delay: -2.3s; }
+@media (prefers-reduced-motion: reduce) { img.capy-art { animation: none !important; } }
+
+.scene-capy { left: 50%; right: auto; width: 64%; bottom: -3px; transform: translateX(-50%); z-index: 7; filter: drop-shadow(0 6px 0 rgba(43, 27, 14, 0.12)); }
+.foot-capy { width: 120px; top: -86px; right: 24px; }
+.cta-capy { width: 128px; left: 10px; bottom: 6px; }
+.pricing-capy { width: 118px; transform: rotate(-5deg); }
+.tz-home-capy { width: 118px; background: none !important; border: 0 !important; margin: -8px 0 4px; }
+.ldf-publish-capy { width: 76px; background: none; border: 0; }
+.ldf-capy-a { width: min(190px, 56%); right: 38%; bottom: 2px; }
+.ldf-capy-b { width: min(170px, 46%); right: 2%; bottom: 2px; }
+.tz-empty-capy, .ldf-empty-capy { width: 150px; }
+.nf-capy { width: 170px; }
+@media (max-width: 620px) {
+    .foot-capy { width: 96px; top: -69px; }
+    .tz-home-capy { width: 86px; margin: 0; }
+    .ldf-capy-a { width: 140px; left: 4%; right: auto; }
+    .ldf-capy-b { width: 120px; right: 4%; }
+    .scene-capy { width: 70%; }
+}
+
+/* ---------- v3: logo LocketGold ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand picture{display:block;line-height:0}
+.brand img.brand-wordmark{width:auto;height:46px;border:0;box-shadow:none;object-fit:contain;transition:transform .18s}
+.brand:hover img.brand-wordmark{transform:rotate(-2deg) scale(1.03)}
+@media (max-width:560px){.brand img.brand-wordmark{height:38px}}
